@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Booster 💖</title>
+<style>
+body{
+  margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ffd1dc,#ffb6c1);
+  transition:.4s;
+}
+body.dark{
+  background:linear-gradient(135deg,#232526,#414345);
+}
+.card{
+  background:#fff;width:92%;max-width:440px;padding:25px;border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);text-align:center;
+  transition:.4s;
+}
+body.dark .card{background:#2b2b2b;color:#fff}
+h1{color:#ff4f7b}
+body.dark h1{color:#ff9ab3}
+button{
+  margin:8px;padding:12px 18px;border:none;border-radius:30px;
+  background:#ff4f7b;color:#fff;font-size:16px;cursor:pointer;
+}
+button:hover{opacity:.9}
+input,textarea{width:100%;padding:10px;margin-top:10px;border-radius:10px;border:1px solid #ccc}
+body.dark input,body.dark textarea{background:#444;color:#fff;border:1px solid #666}
+.screen{display:none}
+.screen.active{display:block}
+.box{background:#fff0f4;padding:15px;border-radius:12px;margin-top:15px}
+body.dark .box{background:#3a3a3a}
+.songs{text-align:left;margin-top:15px}
+.songs a{color:#ff4f7b;text-decoration:none}
+body.dark .songs a{color:#ff9ab3}
+.toggle{font-size:14px;background:#888}
+</style>
+</head>
+<body>
+<div class="card">
+
+<!-- SCREEN 1 -->
+<div id="s1" class="screen active">
+  <h1>Hey You 💕</h1>
+  <p>I heard someone special might need a tiny smile today 🌸</p>
+  <button onclick="show('s2')">Say Hello 👋</button>
+  <button onclick="alert(randomJoke())">Don’t Click Me 🙈</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="s2" class="screen">
+  <h1>Mood Check 🌈</h1>
+  <p>On a scale of 1–100, how are you feeling?</p>
+  <input id="mood" type="number" min="1" max="100" placeholder="Enter number">
+  <textarea id="text" placeholder="Want to tell me more about your mood?"></textarea>
+  <button onclick="result()">Tell Me 💌</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="s3" class="screen">
+  <div style="font-size:50px">🐻</div>
+  <h1 id="title"></h1>
+  <div id="box" class="box"></div>
+  <div id="songs" class="songs"></div>
+  <p id="personal"><b>Message from me 💌</b><br>manj menu pta eh time aukha pr eh v tn soch ke break leke you can heal yourself tenu khud nu smjhn da mauka mill rehaa meri behen bnke please udaas naa hoo meraa v ni jee lgdaa dekhh maiii kdee v tenu udaas ni dekh skdaa tuu hsdii bohot chngii lgdii aa edaa udaas naaa hoo jo rbb ne socheyaa ohi houu tu glt nhi aa mere te vishwass rkh sbb theek hojuu hor koi ni jee teraa bhaiii haigaa naa please udaas na hoo mere krkee merii chotii behennn nii heinn pleaseee smileeeeeeeeeeeeeeee 🤍</p>
+  <button onclick="result(true)">Cheer Me Again 😄</button>
+  <button onclick="show('s1')">Start Over 🔄</button>
+  <button class="toggle" onclick="toggleDark()">Cozy Night Mode 🌙</button>
+</div>
+
+</div>
+
+<script>
+const jokes = [
+      `Convent ਸਕੂਲ ਦੇ ਬੱਚੇ :-<br>"Oh !! Look a Monkey 🐒 Is sleeping , let's don't disturb"<br><br>ਤੇ ਸਰਕਾਰੀ ਸਕੂਲ ਦੇ ਬੱਚੇ :-<br>'ਦੇਖ ਤੇਰਾ ਬੁੜਾ ਸੁੱਤਾ ਪਿਆ' ਰੋੜਾ ਮਾਰ ਸਾਲੇ ਦੇ 😆`,
+      `ਸੱਸ (ਆਪਣੇ ਜਵਾਈ ਨੂੰ) - ਪੁੱਤ ਅਗਲੇ ਜਨਮ ਵਿੱਚ ਕੀ ਬਣੇਂਗਾ।<br>ਜਵਾਈ - ਜੀ ਛਿਪਕਲੀ ਬਣੂੰਗਾ।<br>ਸੱਸ - ਉਹ ਕਿਉਂ ?<br>ਜਵਾਈ - ਕਿਉਂਕਿ ਤੁਹਾਡੀ ਕੁੜੀ ਸਿਰਫ ਛਿਪਕਲੀ ਤੋਂ ਹੀ ਡਰਦੀ ਹੈ 😂`,
+      `Why are teddy bears never hungry? 🧸<br>Because they’re always stuffed!`,
+      `How does the ocean say hello? 🌊<br>It waves 👋`,
+      `Why did the melon jump into the lake? 🍉<br>Because it wanted to be a water-melon 😄`
+    ];
+
+function randomJoke(){return jokes[Math.floor(Math.random()*jokes.length)]}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function result(repeat=false){
+  const m=+document.getElementById('mood').value||50;
+  const title=document.getElementById('title');
+  const box=document.getElementById('box');
+  const songs=document.getElementById('songs');
+
+  show('s3');
+  const joke=randomJoke();
+
+  if(m<=30){
+    title.innerText='I’m right here for you 🤍';
+    box.innerHTML=`${joke}<br><br>Bad days don’t mean a bad life.`;
+    songs.innerHTML=`<b>🎧 Comfort songs</b><ul>
+    <li><a target="_blank" href="https://www.youtube.com/results?search_query=agar+tum+saath+ho">Agar Tum Saath Ho</a></li>
+    <li><a target="_blank" href="https://www.youtube.com/results?search_query=stay+with+me+goblin+ost">Stay With Me – Goblin</a></li>
+    </ul>`;
+  }
+  else if(m<=50){
+    title.innerText='It’s okay 🌸';
+    box.innerHTML=`${joke}<br><br>You don’t have to be strong all the time.`;
+    songs.innerHTML=`<b>🎶 Soft lift</b><ul>
+    <li><a target="_blank" href="https://www.youtube.com/results?search_query=kabira">Kabira</a></li>
+    <li><a target="_blank" href="https://www.youtube.com/results?search_query=everytime+dots+ost">Everytime – DOTS</a></li>
+    </ul>`;
+  }
+  else if(m<=70){
+    title.innerText='You’re doing fine ✨';
+    box.innerHTML=`${joke}<br><br>Some days just need patience.`;
+    songs.innerHTML=`<b>🎵 Feel-good</b><ul>
+    <li><a target="_blank" href="https://www.youtube.com/results?search_query=love+you+zindagi">Love You Zindagi</a></li>
+    </ul>`;
+  }
+  else{
+    title.innerText='Main character energy 🌟';
+    box.innerHTML=`${joke}<br><br>Look at you glowing today 😍`;
+    songs.innerHTML=`<b>🔥 Happy vibes</b><ul>
+    <li><a target="_blank" href="https://www.youtube.com/results?search_query=gallan+goodiyan">Gallan Goodiyan</a></li>
+    <li><a target="_blank" href="https://www.youtube.com/results?search_query=love+maybe+business+proposal">Love Maybe – Business Proposal</a></li>
+    </ul>`;
+  }
+}
+
+function toggleDark(){document.body.classList.toggle('dark')}
+</script>
+</body>
+</html>
